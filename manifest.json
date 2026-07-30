@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "TypingBox QA Controller",
+  "version": "1.1.0",
+  "description": "QA-контроллер теста скорости TypingBox с сохранением завершённого результата штатными средствами системы.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://sberbank.solocorporate.com/*"
+  ],
+  "action": {
+    "default_title": "TypingBox QA",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://sberbank.solocorporate.com/study/rus*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://sberbank.solocorporate.com/study/rus*"
+      ],
+      "js": [
+        "main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

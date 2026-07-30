@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TypingBox QA</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header>
+        <h1>TypingBox QA</h1>
+        <p>Локальный тест без сохранения</p>
+      </header>
+
+      <label class="field">
+        <span>Диапазон скорости</span>
+        <select id="speedRange"></select>
+      </label>
+
+      <label class="field">
+        <span>Количество ошибок</span>
+        <input id="errorCount" type="number" min="0" max="999" step="1" value="0" />
+      </label>
+
+      <div class="buttons">
+        <button id="startButton" class="primary" type="button">Старт</button>
+        <button id="stopButton" type="button">Стоп</button>
+      </div>
+
+      <section class="status" aria-live="polite">
+        <div class="status-row">
+          <span>Состояние</span>
+          <strong id="statusText">Подключение…</strong>
+        </div>
+        <div class="meter"><div id="progressBar"></div></div>
+        <div class="details">
+          <span id="progressText">0%</span>
+          <span id="speedText">0 зн/мин</span>
+          <span id="errorsText">Ошибки: 0/0</span>
+        </div>
+      </section>
+
+      <p class="hint">Сначала вручную откройте «Тест скорости» на странице курса.</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
